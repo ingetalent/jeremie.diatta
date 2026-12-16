@@ -180,6 +180,37 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
 .rv.in{opacity:1;transform:translateY(0);}
 @media(max-width:1080px){.orbit-wrap{display:none;}.skl{grid-template-columns:1fr;gap:36px;}.abl{grid-template-columns:1fr;}.ctl{grid-template-columns:1fr;gap:40px;}.pc.feat{grid-column:span 12;}.pc.sm{grid-column:span 6;}.pc.half{grid-column:span 12;}}
 @media(max-width:720px){nav{padding:14px 20px;}.nav-links{display:none;}.wrap{padding:56px 20px;}#hero{padding:96px 20px 56px;}.kpis{gap:22px;}.pc.sm{grid-column:span 12;}.abhl{grid-template-columns:1fr;}footer{padding:20px;}}
+
+/* Project detail preview */
+.project-modal{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);}
+.project-modal.open{display:flex;}
+.project-dialog{position:relative;width:min(100%,980px);max-height:min(90vh,900px);overflow:auto;background:var(--bg2);border:1px solid var(--border);box-shadow:0 28px 90px rgba(0,0,0,.65);border-radius:4px;}
+.project-modal-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 24px;background:rgba(15,16,21,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.project-modal-kicker{font:500 10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);}
+.project-modal-title{font:26px 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--white);margin-top:3px;}
+.project-close{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:23px;cursor:pointer;border-radius:2px;}
+.project-close:hover{border-color:var(--accent);color:var(--accent);}
+.project-modal-body{padding:30px 34px 38px;color:var(--text2);line-height:1.75;}
+.project-modal-body h1,.project-modal-body h2,.project-modal-body h3{font-family:'Bebas Neue',sans-serif;color:var(--white);letter-spacing:.04em;line-height:1.15;margin:28px 0 12px;}
+.project-modal-body h1{font-size:34px;margin-top:0;}
+.project-modal-body h2{font-size:25px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+.project-modal-body h3{font-size:20px;}
+.project-modal-body p{margin:10px 0 16px;}
+.project-modal-body ul,.project-modal-body ol{padding-left:23px;margin:8px 0 18px;}
+.project-modal-body li{padding:3px 0;}
+.project-modal-body strong{color:var(--white);}
+.project-modal-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(240,201,58,.35);}
+.project-modal-body img{display:block;max-width:100%;height:auto;max-height:560px;object-fit:contain;margin:18px auto;border:1px solid var(--border);background:#08090d;}
+.project-modal-body blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:18px 0;background:var(--bg3);}
+.project-modal-body code{font-family:'DM Mono',monospace;color:var(--accent2);font-size:.9em;}
+.project-modal-body hr{border:0;border-top:1px solid var(--border);margin:24px 0;}
+.project-modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--border);}
+.project-modal-actions a{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;}
+.project-modal-actions a:hover{border-color:var(--accent);color:var(--accent);}
+.project-loading{padding:50px 20px;text-align:center;color:var(--text2);}
+.project-error{padding:24px;border:1px solid rgba(240,90,40,.35);background:rgba(240,90,40,.06);color:var(--text2);}
+@media(max-width:640px){.project-modal{padding:8px;}.project-dialog{max-height:94vh;}.project-modal-head{padding:14px 16px;}.project-modal-title{font-size:22px;}.project-modal-body{padding:22px 18px 28px;}.project-modal-body h1{font-size:29px;}}
+
 </style>
 </head>
 <body>
@@ -268,7 +299,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">F1 Racing Helmet, SolidWorks Surfacing</div>
           <p class="pdesc">Full Formula 1 racing helmet modeled using advanced SolidWorks surfacing: Surface Loft, Boundary Surface, Knit and Trim, Shell, Fillet, and Split Line. Includes visor, mouth piece, vents, spoiler, livery, full rendering and animation. Skills directly applicable to automotive, aerospace, and industrial product design.</p>
           <div class="pt"><span class="tp">SolidWorks 2024</span><span class="tp">Surface Modeling</span><span class="tp">Rendering</span><span class="tp">Animation</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/f1helmet.md" target="_blank" class="pl">View Project →</a>
+          <a href="#project" data-project="projects/f1helmet.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -281,7 +312,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">Diamond DA62 Aircraft</div>
           <p class="pdesc">Full-scale SolidWorks 3D model of the Diamond DA62, including fuselage, wings, tail, and landing gear. Advanced surfacing and assembly management for portfolio visualization.</p>
           <div class="pt"><span class="tp">SolidWorks 2024</span><span class="tp">Surfacing</span><span class="tp">Assembly</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/aircraft-da62.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/aircraft-da62.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -294,7 +325,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">Balcony Design Automation</div>
           <p class="pdesc">Real client project: VBA macro and UserForm that auto-generates full balustrade assemblies from site measurements. Post spacing, glass panels, and heights update dynamically via Excel. Hours of manual work reduced to one click.</p>
           <div class="pt"><span class="tp">VBA</span><span class="tp">SolidWorks API</span><span class="tp">Excel</span><span class="tp">UserForm</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/balcony-project.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/balcony-project.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -307,7 +338,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">BOM Export and Processing</div>
           <p class="pdesc">Automated Bill of Materials extraction from SolidWorks assemblies to structured Excel reports. Custom sorting by weldments, sheet metal, and standard parts with quantities, materials, and part numbers.</p>
           <div class="pt"><span class="tp">VBA</span><span class="tp">SolidWorks API</span><span class="tp">Excel</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/solidworks-bom.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/solidworks-bom.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -320,7 +351,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">RAL Color and Property Manager</div>
           <p class="pdesc">UserForm macro for RAL color assignment, feature hide/unhide, and custom property management. Two-way data exchange between SolidWorks and Excel via clipboard.</p>
           <div class="pt"><span class="tp">VBA</span><span class="tp">SolidWorks API</span><span class="tp">UserForm</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/ral-and-property-management-macro.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/ral-and-property-management-macro.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -333,7 +364,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">Simulation Material Library</div>
           <p class="pdesc">VBA macro with UserForm to manage a centralized custom material library for FEA prep. Reads from Excel, applies to parts and assemblies, previews Young's modulus, density, and Poisson's ratio.</p>
           <div class="pt"><span class="tp">VBA</span><span class="tp">Excel</span><span class="tp">FEA Prep</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/simulation-material-library.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/simulation-material-library.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -344,7 +375,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">Static Structural Analysis</div>
           <p class="pdesc">Stress and deformation simulation with Von Mises maps, safety factor verification, and mesh convergence study. Validated on industrial components.</p>
           <div class="pt"><span class="tp">ANSYS</span><span class="tp">SW Simulation</span><span class="tp">Von Mises</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/fea-static.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/fea-static.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -355,7 +386,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">Modal Analysis</div>
           <p class="pdesc">Natural frequency and vibration mode shape study. Identify resonance risks and optimize structural geometry for dynamic loading conditions.</p>
           <div class="pt"><span class="tp">ANSYS</span><span class="tp">Modal</span><span class="tp">Dynamic</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/fea-modal.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/fea-modal.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -366,7 +397,7 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
           <div class="pn">ANSYS APDL Automation</div>
           <p class="pdesc">Reusable APDL scripts for automated FEA pipelines, including parametric mesh, load cases, batch solving, and post-processing result extraction without manual input.</p>
           <div class="pt"><span class="tp">ANSYS APDL</span><span class="tp">Scripting</span><span class="tp">Batch</span></div>
-          <a href="https://github.com/ingetalent/jeremie.diatta/blob/main/projects/fea-apdl.md" target="_blank" class="pl">View →</a>
+          <a href="#project" data-project="projects/fea-apdl.md" class="pl">Preview project →</a>
         </div>
       </div>
 
@@ -580,6 +611,19 @@ footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid va
   <div class="fc">© 2026 · Mechanical Engineering and Automation · talentinge@gmail.com</div>
 </footer>
 
+
+<div class="project-modal" id="projectModal" aria-hidden="true">
+  <div class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-head">
+      <div><div class="project-modal-kicker">INGETALENT / PROJECT CASE STUDY</div><div class="project-modal-title" id="projectModalTitle">Project preview</div></div>
+      <button class="project-close" type="button" aria-label="Close project preview">&times;</button>
+    </div>
+    <div class="project-modal-body" id="projectModalBody"><div class="project-loading">Loading project...</div></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.07});
 document.querySelectorAll('.rv').forEach(r=>obs.observe(r));
@@ -596,6 +640,79 @@ window.addEventListener('scroll',()=>{
   document.querySelectorAll('section[id]').forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id;});
   document.querySelectorAll('.nav-links a').forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--accent)':'';});
 });
+
+// Open project case studies in an on-page preview instead of navigating to GitHub.
+(function(){
+  const modal=document.getElementById('projectModal');
+  if(!modal) return;
+  const body=document.getElementById('projectModalBody');
+  const title=document.getElementById('projectModalTitle');
+  const closeBtn=modal.querySelector('.project-close');
+  const projectLinks=document.querySelectorAll('a[data-project], a[href*="/projects/"][href$=".md"]');
+  projectLinks.forEach(link=>{
+    if(!link.dataset.project){
+      const match=link.href.match(/projects\/.+\.md$/);
+      if(match) link.dataset.project=match[0];
+    }
+  });
+  const repoBase='https://raw.githubusercontent.com/ingetalent/jeremie.diatta/main/';
+  let lastFocus=null;
+
+  function escapeHtml(value){
+    return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function openModal(){
+    lastFocus=document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    if(location.hash==='#project') history.replaceState(null,'',location.pathname+location.search);
+  }
+  function renderMarkdown(md){
+    if(!window.marked || !window.DOMPurify) throw new Error('The project preview renderer could not be loaded.');
+    // GitHub-relative media paths are resolved against the repository.
+    md=md.replace(/!\[([^\]]*)\]\((?!https?:\/\/|data:)([^)]+)\)/g,(all,alt,url)=>{
+      const clean=url.split('#')[0];
+      const resolved=new URL(clean, 'https://raw.githubusercontent.com/ingetalent/jeremie.diatta/main/projects/');
+      return `![${alt}](${resolved.href})`;
+    });
+    const rendered=marked.parse(md,{breaks:true,gfm:true});
+    return DOMPurify.sanitize(rendered,{USE_PROFILES:{html:true}});
+  }
+  async function showProject(link){
+    const path=link.dataset.project;
+    const card=link.closest('.pc');
+    title.textContent=card?.querySelector('.pn')?.textContent.trim() || 'Project preview';
+    body.innerHTML='<div class="project-loading">Loading project details...</div>';
+    openModal();
+    try{
+      const response=await fetch(repoBase+path,{cache:'no-cache'});
+      if(!response.ok) throw new Error('Project file could not be retrieved ('+response.status+').');
+      const markdown=await response.text();
+      body.innerHTML=renderMarkdown(markdown)+
+        '<div class="project-modal-actions"><a href="https://github.com/ingetalent/jeremie.diatta/blob/main/'+path+'" target="_blank" rel="noopener">View source on GitHub ↗</a></div>';
+    }catch(error){
+      body.innerHTML='<div class="project-error"><strong>Preview temporarily unavailable.</strong><p>'+escapeHtml(error.message)+'</p><p>You can still read the full project description on GitHub.</p><div class="project-modal-actions"><a href="https://github.com/ingetalent/jeremie.diatta/blob/main/'+path+'" target="_blank" rel="noopener">Open project on GitHub ↗</a></div></div>';
+    }
+  }
+  projectLinks.forEach(link=>link.addEventListener('click',event=>{
+    event.preventDefault();
+    showProject(link);
+  }));
+  closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',event=>{if(event.target===modal) closeModal();});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && modal.classList.contains('open')) closeModal();
+  });
+})();
+
 </script>
 </body>
 </html>
